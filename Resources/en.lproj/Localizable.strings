@@ -1,0 +1,64 @@
+"menu.status.applied.on" = "F-keys primary is on";
+"menu.status.applied.off" = "F-keys primary is off (media keys)";
+"menu.status.waiting" = "Waiting for K380";
+"menu.status.waiting.detail" = "Connect the keyboard over Bluetooth and select this Mac’s Easy-Switch slot.";
+"menu.status.permission" = "Input Monitoring required";
+"menu.status.permission.detail" = "macOS must allow this app to write HID reports to the keyboard.";
+"menu.status.writeFailed" = "Could not write to the K380";
+"menu.status.writeFailed.detail" = "The keyboard was seen but the report was rejected. Try Re-apply in a few seconds.";
+"menu.status.retrying" = "Retrying write…";
+"menu.status.retrying.detail" = "The K380 often is not writable the instant it attaches.";
+"menu.enable" = "Enable F-keys primary";
+"menu.disable" = "Disable F-keys primary";
+"menu.settings" = "Settings…";
+"menu.quit" = "Quit K380 Fn";
+"menu.inputMonitoring" = "Open Input Monitoring…";
+"menu.reapply" = "Re-apply now";
+
+"status.text.on" = "On";
+"status.text.off" = "Off";
+"status.text.none" = "—";
+"status.text.error" = "!";
+"status.text.retry" = "…";
+
+"settings.title" = "K380 Fn";
+"settings.tab.options" = "Options";
+"settings.tab.about" = "About";
+"settings.group.keyboard" = "Keyboard";
+"settings.group.general" = "General";
+"settings.group.actions" = "This Mac";
+"settings.group.privacy" = "Permissions";
+"settings.fkeys" = "F-keys primary";
+"settings.fkeys.help.on" = "On: F1–F12 work without Fn. Media keys need Fn.";
+"settings.fkeys.help.off" = "Off: the top row is media keys, as at the factory.";
+"settings.fkeys.help.persist" = "The keyboard does not remember this. The app re-applies it.";
+"settings.login" = "Launch at Login";
+"settings.statusItem" = "Menu bar";
+"settings.status.glyph" = "Glyph";
+"settings.status.text" = "Text";
+"settings.language" = "Language";
+"settings.language.system" = "System";
+"settings.language.en" = "English";
+"settings.language.ptBR" = "Português (Brasil)";
+"settings.copyReport" = "Copy report for GitHub";
+"settings.reportCopied" = "Copied to clipboard";
+"settings.inputMonitoring" = "Open Input Monitoring…";
+"settings.resetTCC" = "Forget Input Monitoring permission…";
+"settings.resetTCC.help" = "Only if the switch looks on but HID still fails. Restarts the app so macOS can ask Allow again. For a stuck keyboard, use Re-apply now.";
+"settings.resetTCC.done.title" = "Restart to ask Allow again";
+"settings.resetTCC.done.body" = "macOS will not show the Allow dialog in this already-running app. K380 Fn will quit and reopen so the system can prompt you. Click Allow on that dialog — you should not need the + button.";
+"settings.resetTCC.done.ok" = "Restart";
+"settings.resetTCC.done.cancel" = "Cancel";
+"settings.reapply" = "Re-apply now";
+
+"about.body" = "Keeps a Logitech K380 Bluetooth keyboard in function-keys-primary mode by sending the HID++ short output report the firmware expects.\n\nVendor 0x046D  ·  K380 0xB342  ·  K380 for Mac 0xB362\nReport 10 FF 0B 1E 00/01 00 00\n\nNot affiliated with Logitech.";
+"about.credits" = "Credits: HID sequence as used by community K380 tools; I/O via Apple IOKit only. No third-party HID libraries.";
+"about.github" = "GitHub";
+
+"firstrun.title" = "Welcome to K380 Fn";
+"firstrun.body" = "This app keeps F1–F12 as the K380’s primary top row.\n\n1. Allow Input Monitoring when asked (System Settings → Privacy & Security).\n2. Optionally turn on Launch at Login in Options.\n3. Failure notifications can be allowed so you hear about reconnect problems — never on success.";
+"firstrun.ok" = "Got it";
+
+"notify.permission" = "Input Monitoring is required to write to the K380.";
+"notify.writeFailed" = "Could not write the Fn-mode report to the K380.";
+"notify.waiting" = "K380 disconnected. F-keys mode will re-apply when it returns.";
