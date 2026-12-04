@@ -1,5 +1,9 @@
 # K380 Fn
 
+[简体中文](README.zh-Hans.md)
+
+This project is based on the original [cobalto/k380fn](https://github.com/cobalto/k380fn) by cobalto.
+
 A tiny **native macOS menu-bar app** that keeps a Logitech **K380** (including **K380 for Mac**) in **function-keys-primary** mode.
 
 Out of the box the top row is media / “smart” keys; F1–F12 need **Fn**. Logitech Options can invert that. This app sends the same short HID++ output report to the keyboard and **keeps sending it**, because the firmware does **not** remember the setting. It reverts after power-off, Easy-Switch, sleep/wake, or Bluetooth glitches.
@@ -29,7 +33,18 @@ This app was **written with AI assistance** (vibe coded 🦾🤖). It is provide
 
 ---
 
-## Install from this repo
+## Download a release
+
+Download the ZIP for your Mac from [GitHub Releases](https://github.com/mxsomu/lockfn_k380/releases) and extract `K380Fn.app`.
+
+| Mac | Download |
+| --- | --- |
+| Apple silicon | `K380Fn-macOS-arm64.zip` |
+| Intel | `K380Fn-macOS-x86_64.zip` |
+
+Each push to `main` runs the project tests and builds both archives in GitHub Actions. A release is published after both builds succeed. The app is ad-hoc signed.
+
+## Build from source
 
 You need [Xcode Command Line Tools](https://developer.apple.com/download/more/):
 
@@ -62,13 +77,11 @@ Skip the quit/reset with `SKIP_RESET=1 ./scripts/build.sh` if the current build 
 macOS will not let the app talk to the keyboard until **Input Monitoring** is granted **to this exact `.app`**.
 
 1. Connect the K380 over Bluetooth and select this Mac’s Easy-Switch slot.
-2. `open dist/K380Fn.app` — look at the right of the menu bar for **Fn**.
+2. Open `K380Fn.app` in Finder or run `open dist/K380Fn.app` for a local build. Look for **Fn** in the menu bar.
 3. Click **Allow** on the Input Monitoring prompt. (If you click Don’t Allow, HID will fail until you reset — see below.)
 4. **System Settings → Privacy & Security → Input Monitoring**
    - Turn **on** **K380 Fn**.
-   - If you see **two** K380 Fn rows, enable the one whose path is  
-     `…/K380-FunKit/dist/K380Fn.app`  
-     A copy in **Applications** is a **different** app. Toggling that one does nothing for `dist/`.
+   - If there are multiple K380 Fn entries, enable the entry for the copy you opened. A local build lives in `dist/K380Fn.app`.
 5. Optional: allow **notifications** (failures only, never success).
 6. Menu: **Enable F-keys primary** if it is not already on, or **Re-apply now**.
 
@@ -166,5 +179,3 @@ Tried as 7 bytes (including report ID) then 6 bytes (without), on every matching
 ## License
 
 Use and share freely. Not affiliated with Logitech.
-
-Source: [https://github.com/cobalto/k380fn](https://github.com/cobalto/k380fn)

@@ -1,0 +1,81 @@
+name: Build and publish macOS release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build ${{ matrix.arch }}
+    strategy:
+      matrix:
+        include:
+          - arch: arm64
+            runner: macos-15
+          - arch: x86_64
+            runner: macos-15-intel
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Test and build
+        run: SKIP_RESET=1 ./scripts/build.sh
+
+      - name: Verify and archive the app
+        env:
+          RELEASE_ARCH: ${{ matrix.arch }}
+        run: |
+          lipo -verify_arch "$RELEASE_ARCH" dist/K380Fn.app/Contents/MacOS/K380Fn
+          codesign --verify --deep --strict dist/K380Fn.app
+          ditto -c -k --sequesterRsrc --keepParent dist/K380Fn.app "dist/K380Fn-macOS-${RELEASE_ARCH}.zip"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: k380fn-${{ matrix.arch }}
+          path: dist/K380Fn-macOS-${{ matrix.arch }}.zip
+          if-no-files-found: error
+          overwrite: true
+
+  publish:
+    name: Publish GitHub Release
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          pattern: k380fn-*
+          path: release
+          merge-multiple: true
+
+      - name: Publish both macOS archives
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          tag="build-${GITHUB_RUN_NUMBER}-${GITHUB_SHA:0:7}"
+          assets=(release/K380Fn-macOS-arm64.zip release/K380Fn-macOS-x86_64.zip)
+          for asset in "${assets[@]}"; do
+            if [[ ! -s "$asset" ]]; then
+              echo "Missing release asset: $asset" >&2
+              exit 1
+            fi
+          done
+
+          # A rerun can finish a draft left by a failed upload.
+          case "$(gh release view "$tag" --json isDraft --jq .isDraft 2>/dev/null || true)" in
+            false) exit 0 ;;
+            true) ;;
+            *) gh release create "$tag" --draft --target "$GITHUB_SHA" \
+                 --title "K380 Fn – Build ${GITHUB_RUN_NUMBER}" --generate-notes ;;
+          esac
+
+          gh release upload "$tag" --clobber "${assets[@]}"
+          gh release edit "$tag" --draft=false
