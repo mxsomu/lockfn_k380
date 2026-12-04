@@ -30,7 +30,7 @@ jobs:
         env:
           RELEASE_ARCH: ${{ matrix.arch }}
         run: |
-          lipo -verify_arch "$RELEASE_ARCH" dist/K380Fn.app/Contents/MacOS/K380Fn
+          lipo dist/K380Fn.app/Contents/MacOS/K380Fn -verify_arch "$RELEASE_ARCH"
           codesign --verify --deep --strict dist/K380Fn.app
           ditto -c -k --sequesterRsrc --keepParent dist/K380Fn.app "dist/K380Fn-macOS-${RELEASE_ARCH}.zip"
 
