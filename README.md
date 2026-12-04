@@ -17,7 +17,7 @@ Works with:
 
 Any Logitech HID device whose product name contains **K380** is also matched.
 
-Languages: **English** (default) and **Português (Brasil)**. Follows the Mac’s **first** preferred language, or pick one in Settings.
+Languages: **English** (fallback) and **简体中文** (`zh-Hans`). Uses the first supported language in the Mac’s preferred-language list. You can also choose a language in Settings and switch back to System at any time.
 
 Requires **macOS 13+** (Apple silicon or Intel).
 
@@ -97,7 +97,7 @@ In Settings: **Forget Input Monitoring permission…** runs the same `tccutil` r
 
 ## Using the app
 
-**Menu bar:** **Fn** plus a status mark (filled = F-keys on, hollow = off, × = no keyboard, lock/warning = permission or write error). Settings can switch the mark to short text (**On** / **Off**). Hover for a longer explanation.
+**Menu bar:** **Fn** plus a status mark (filled = F-keys on, hollow = off, × = no keyboard, lock/warning = permission or write error). Hover for a longer explanation. In Settings, choose a glyph, short text (**On** / **Off**), or **Hidden**. K380 Fn keeps running in the background when hidden. Open the running app again from Finder or Spotlight to return to Settings and make the menu bar item visible.
 
 **Click Fn:**
 
