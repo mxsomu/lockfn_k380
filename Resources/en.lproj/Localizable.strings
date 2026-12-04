@@ -36,10 +36,12 @@
 "settings.statusItem" = "Menu bar";
 "settings.status.glyph" = "Glyph";
 "settings.status.text" = "Text";
+"settings.status.hidden" = "Hidden";
+"settings.status.hidden.help" = "K380 Fn keeps running. Open the app again from Finder or Spotlight to return to Settings.";
 "settings.language" = "Language";
 "settings.language.system" = "System";
 "settings.language.en" = "English";
-"settings.language.ptBR" = "Português (Brasil)";
+"settings.language.zhHans" = "简体中文";
 "settings.copyReport" = "Copy report for GitHub";
 "settings.reportCopied" = "Copied to clipboard";
 "settings.inputMonitoring" = "Open Input Monitoring…";

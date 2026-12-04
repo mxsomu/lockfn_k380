@@ -1,0 +1,66 @@
+"menu.status.applied.on" = "已启用功能键优先";
+"menu.status.applied.off" = "当前为媒体键优先";
+"menu.status.waiting" = "正在等待 K380 连接";
+"menu.status.waiting.detail" = "请通过蓝牙连接键盘，并切换到此 Mac 对应的 Easy-Switch 通道。";
+"menu.status.permission" = "需要输入监控权限";
+"menu.status.permission.detail" = "请在 macOS 中授予输入监控权限，以便本应用向键盘发送 HID 报告。";
+"menu.status.writeFailed" = "无法向 K380 写入设置";
+"menu.status.writeFailed.detail" = "已检测到键盘，但 HID 报告被拒绝。请稍等几秒，再选择「立即重新应用」。";
+"menu.status.retrying" = "正在重试写入…";
+"menu.status.retrying.detail" = "K380 刚连接时可能暂时无法接收设置。";
+"menu.enable" = "启用功能键优先";
+"menu.disable" = "关闭功能键优先";
+"menu.settings" = "设置…";
+"menu.quit" = "退出 K380 Fn";
+"menu.inputMonitoring" = "打开「输入监控」设置…";
+"menu.reapply" = "立即重新应用";
+
+"status.text.on" = "开";
+"status.text.off" = "关";
+"status.text.none" = "—";
+"status.text.error" = "!";
+"status.text.retry" = "…";
+
+"settings.title" = "K380 Fn 设置";
+"settings.tab.options" = "选项";
+"settings.tab.about" = "关于";
+"settings.group.keyboard" = "键盘";
+"settings.group.general" = "通用";
+"settings.group.actions" = "本机";
+"settings.group.privacy" = "权限";
+"settings.fkeys" = "功能键优先";
+"settings.fkeys.help.on" = "开启后，直接按 F1–F12 即可使用功能键。使用媒体键时需同时按住 Fn。";
+"settings.fkeys.help.off" = "关闭后恢复出厂行为，直接按最上排按键即可使用媒体键。";
+"settings.fkeys.help.persist" = "键盘重连后会恢复默认模式，本应用会自动重新应用所选设置。";
+"settings.login" = "登录时启动";
+"settings.statusItem" = "菜单栏显示";
+"settings.status.glyph" = "图标";
+"settings.status.text" = "文字";
+"settings.status.hidden" = "不显示";
+"settings.status.hidden.help" = "K380 Fn 会继续在后台运行。通过访达或聚焦再次打开应用，即可回到设置。";
+"settings.language" = "语言";
+"settings.language.system" = "跟随系统";
+"settings.language.en" = "English";
+"settings.language.zhHans" = "简体中文";
+"settings.copyReport" = "复制诊断报告以提交到 GitHub";
+"settings.reportCopied" = "已复制到剪贴板";
+"settings.inputMonitoring" = "打开「输入监控」设置…";
+"settings.resetTCC" = "重置输入监控权限…";
+"settings.resetTCC.help" = "如果输入监控已开启，但仍无法写入设置，可重启应用，让 macOS 再次询问是否允许。若键盘只是暂时没有响应，请选择「立即重新应用」。";
+"settings.resetTCC.done.title" = "重启应用以重新请求权限";
+"settings.resetTCC.done.body" = "K380 Fn 将退出并重新打开。看到 macOS 的输入监控提示后，请点按「允许」。通常无需使用「+」按钮手动添加应用。";
+"settings.resetTCC.done.ok" = "重启";
+"settings.resetTCC.done.cancel" = "取消";
+"settings.reapply" = "立即重新应用";
+
+"about.body" = "K380 Fn 向罗技 K380 蓝牙键盘发送固件所需的 HID++ 短输出报告，使 F1–F12 保持优先。\n\n厂商 ID 0x046D · K380 0xB342 · K380 Mac 版 0xB362\n报告内容 10 FF 0B 1E 00/01 00 00\n\n本应用由社区独立开发。";
+"about.credits" = "HID 报文参考了社区开发的 K380 工具。应用仅通过 Apple IOKit 与键盘通信。";
+"about.github" = "在 GitHub 上查看";
+
+"firstrun.title" = "欢迎使用 K380 Fn";
+"firstrun.body" = "K380 Fn 让 K380 最上排按键默认用作 F1–F12。\n\n1. 出现提示时允许输入监控，也可在「系统设置 → 隐私与安全性 → 输入监控」中授权。\n2. 如需自动启动，可在「选项」中启用「登录时启动」。\n3. 如需了解重新连接等故障，可允许发送通知。应用仅在出现故障时通知。";
+"firstrun.ok" = "知道了";
+
+"notify.permission" = "需要输入监控权限才能向 K380 写入设置。";
+"notify.writeFailed" = "无法向 K380 写入 Fn 模式设置。";
+"notify.waiting" = "K380 已断开连接。重新连接后将自动应用功能键模式。";

@@ -49,7 +49,7 @@ Permissions: call `IOHIDRequestAccess` so the app appears in Input Monitoring. D
 ```
 Sources/K380Fn/              Swift sources (AppKit, no SwiftUI)
 Resources/en.lproj/             Default strings (en-US copy)
-Resources/pt-BR.lproj/          Portuguese (Brazil)
+Resources/zh-Hans.lproj/        Simplified Chinese
 Resources/Info.plist
 scripts/build.sh                tests → swiftc → .app → codesign → reset TCC
 scripts/reset-permissions.sh    quit app + tccutil reset ListenEvent
@@ -70,7 +70,7 @@ open dist/K380Fn.app
 
 `scripts/build.sh` compiles with **`swiftc`**, not `swift build`. Some Command Line Tools installs fail to link SwiftPM `Package.swift`. Keep `Package.swift` for Xcode.
 
-User-visible copy goes through `L("key")` and `Resources/<id>.lproj/Localizable.strings`. Default is **en**; **pt-BR** is the second locale. `Language.resolve` maps system `pt*` → pt-BR, everything else → en, unless Settings overrides (`system` | `en` | `pt-BR`). Live switch via `Language.didChange`.
+User-visible copy goes through `L("key")` and `Resources/<id>.lproj/Localizable.strings`. `Language.resolve` uses the first supported system language, with **en** as the fallback and **zh-Hans** for Simplified Chinese. Settings can override the choice (`system` | `en` | `zh-Hans`). Live switch via `Language.didChange`.
 
 **Add a language:** copy `Resources/en.lproj` to `Resources/<BCP-47>.lproj`, translate values, add `LanguageCode` / `LanguagePreference` cases and a Settings popup row. `scripts/test.sh` fails if en and that file’s keys diverge.
 

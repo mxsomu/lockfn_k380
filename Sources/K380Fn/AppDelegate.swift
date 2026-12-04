@@ -57,6 +57,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         settings?.showOptions()
     }
 
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        guard Preferences.shared.menuBarDisplay == .hidden else { return true }
+        openSettings()
+        return false
+    }
+
     func showFirstRun() {
         hid.requestInputMonitoring()
         notifications.requestAuthorization()

@@ -22,40 +22,48 @@ enum Tests {
         check("payload helper media", HIDReport.payload(fKeysPrimary: false) == HIDReport.mediaPrimary)
 
         check(
-            "system pt-BR",
-            Language.resolve(preferredLanguages: ["pt-BR"], override: .system) == .ptBR
-        )
-        check(
-            "system pt",
-            Language.resolve(preferredLanguages: ["pt"], override: .system) == .ptBR
-        )
-        check(
-            "system pt-PT still Portuguese",
-            Language.resolve(preferredLanguages: ["pt-PT"], override: .system) == .ptBR
-        )
-        check(
             "system en",
             Language.resolve(preferredLanguages: ["en-US"], override: .system) == .en
         )
         check(
-            "system en then pt uses en",
-            Language.resolve(preferredLanguages: ["en-US", "pt-BR"], override: .system) == .en
+            "system pt-BR falls back to English",
+            Language.resolve(preferredLanguages: ["pt-BR"], override: .system) == .en
         )
         check(
-            "system pt then en uses pt",
-            Language.resolve(preferredLanguages: ["pt-BR", "en-US"], override: .system) == .ptBR
+            "system pt-BR then zh-Hans uses Simplified Chinese",
+            Language.resolve(preferredLanguages: ["pt-BR", "zh-Hans"], override: .system) == .zhHans
         )
         check(
             "system fr falls back en",
             Language.resolve(preferredLanguages: ["fr-FR"], override: .system) == .en
         )
+        for tag in ["zh-Hans", "zh-Hans-CN", "zh_Hans_SG", "zh-CN", "zh-SG", "zh"] {
+            check(
+                "system \(tag) uses zh-Hans",
+                Language.resolve(preferredLanguages: [tag, "en-US"], override: .system) == .zhHans
+            )
+        }
         check(
-            "override wins over system",
-            Language.resolve(preferredLanguages: ["pt-BR"], override: .en) == .en
+            "system en then zh-Hans uses en",
+            Language.resolve(preferredLanguages: ["en-US", "zh-Hans"], override: .system) == .en
+        )
+        for tag in ["zh-Hant", "zh-Hant-CN", "zh-TW", "zh-HK"] {
+            check(
+                "system \(tag) falls back to English",
+                Language.resolve(preferredLanguages: [tag], override: .system) == .en
+            )
+        }
+        check(
+            "legacy pt-BR override is unsupported",
+            LanguagePreference(rawValue: "pt-BR") == nil
         )
         check(
-            "override pt-BR",
-            Language.resolve(preferredLanguages: ["en-US"], override: .ptBR) == .ptBR
+            "override zh-Hans",
+            Language.resolve(preferredLanguages: ["en-US"], override: .zhHans) == .zhHans
+        )
+        check(
+            "override English on a Simplified Chinese system",
+            Language.resolve(preferredLanguages: ["zh-Hans-CN"], override: .en) == .en
         )
 
         check("notify same status", NotificationPolicy.shouldNotify(to: .writeFailed, from: .writeFailed) == false)
@@ -80,25 +88,29 @@ enum Tests {
         )
 
         let resources = CommandLine.arguments.dropFirst().first ?? "Resources"
-        let enURL = URL(fileURLWithPath: resources).appendingPathComponent("en.lproj/Localizable.strings")
-        let ptURL = URL(fileURLWithPath: resources).appendingPathComponent("pt-BR.lproj/Localizable.strings")
-        let en = parseStrings(enURL)
-        let pt = parseStrings(ptURL)
-        check("parse en", !en.isEmpty, "count=\(en.count)")
-        check("parse pt-BR", !pt.isEmpty, "count=\(pt.count)")
+        let resourcesURL = URL(fileURLWithPath: resources)
+        let en = parseStrings(resourcesURL.appendingPathComponent("en.lproj/Localizable.strings"))
+        for code in LanguageCode.allCases {
+            let locale = code.lprojName
+            let strings = parseStrings(resourcesURL.appendingPathComponent("\(locale).lproj/Localizable.strings"))
+            check("parse \(locale)", !strings.isEmpty)
 
-        let missingInPt = en.keys.filter { pt[$0] == nil }.sorted()
-        let extraInPt = pt.keys.filter { en[$0] == nil }.sorted()
-        check("pt-BR has all en keys", missingInPt.isEmpty, missingInPt.joined(separator: ","))
-        check("en has all pt-BR keys", extraInPt.isEmpty, extraInPt.joined(separator: ","))
-
-        for kind in kinds {
-            let key = StatusPresentation.primaryKey(kind)
-            check("en \(key)", en[key] != nil)
-            check("pt \(key)", pt[key] != nil)
-            let text = StatusPresentation.barTextKey(kind)
-            check("en \(text)", en[text] != nil)
+            let missing = Set(en.keys).subtracting(strings.keys).sorted()
+            let extra = Set(strings.keys).subtracting(en.keys).sorted()
+            check("\(locale) has all en keys", missing.isEmpty, missing.joined(separator: ","))
+            check("\(locale) has only en keys", extra.isEmpty, extra.joined(separator: ","))
+            for kind in kinds {
+                let keys = [StatusPresentation.primaryKey(kind), StatusPresentation.barTextKey(kind)]
+                    + [StatusPresentation.detailKey(kind)].compactMap { $0 }
+                for key in keys {
+                    check("\(locale) \(key)", strings[key]?.isEmpty == false)
+                }
+            }
         }
+
+        let zhPermissions = parseStrings(resourcesURL.appendingPathComponent("zh-Hans.lproj/InfoPlist.strings"))
+        check("zh-Hans input monitoring description", zhPermissions["NSInputMonitoringUsageDescription"]?.isEmpty == false)
+        check("zh-Hans notification description", zhPermissions["NSUserNotificationsUsageDescription"]?.isEmpty == false)
 
         if failed > 0 {
             print("\(failed) failed")

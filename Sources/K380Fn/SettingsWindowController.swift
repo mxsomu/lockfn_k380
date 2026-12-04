@@ -8,6 +8,7 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
     private var copiedLabel: NSTextField?
     private var glyphRadio: NSButton?
     private var textRadio: NSButton?
+    private var hiddenRadio: NSButton?
     private var allowAutoCenter = true
     private var ignoreMove = false
 
@@ -104,29 +105,33 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
         let lang = NSPopUpButton()
         lang.addItem(withTitle: L("settings.language.system"))
         lang.addItem(withTitle: L("settings.language.en"))
-        lang.addItem(withTitle: L("settings.language.ptBR"))
+        lang.addItem(withTitle: L("settings.language.zhHans"))
         switch Preferences.shared.languageOverride {
         case .system: lang.selectItem(at: 0)
         case .en: lang.selectItem(at: 1)
-        case .ptBR: lang.selectItem(at: 2)
+        case .zhHans: lang.selectItem(at: 2)
         }
         lang.target = self
         lang.action = #selector(languagePicked(_:))
 
         let glyph = NSButton(radioButtonWithTitle: L("settings.status.glyph"), target: self, action: #selector(chooseGlyph))
         let text = NSButton(radioButtonWithTitle: L("settings.status.text"), target: self, action: #selector(chooseText))
+        let hidden = NSButton(radioButtonWithTitle: L("settings.status.hidden"), target: self, action: #selector(chooseHidden))
         glyph.allowsMixedState = false
         text.allowsMixedState = false
+        hidden.allowsMixedState = false
+        hidden.toolTip = L("settings.status.hidden.help")
         glyphRadio = glyph
         textRadio = text
+        hiddenRadio = hidden
         syncStatusRadios()
-        let radios = row([glyph, text], spacing: 16)
+        let radios = row([glyph, text, hidden], spacing: 16)
 
         root.addArrangedSubview(section(L("settings.group.general"), [
             login,
             labeledRow(L("settings.language"), lang),
             labeledRow(L("settings.statusItem"), radios)
-        ]))
+        ], spacing: 12))
 
         let reapply = roundedButton(L("settings.reapply"), #selector(reapplyNow))
         let copy = roundedButton(L("settings.copyReport"), #selector(copyReport))
@@ -204,11 +209,11 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
         return wrap
     }
 
-    private func section(_ title: String, _ views: [NSView]) -> NSStackView {
+    private func section(_ title: String, _ views: [NSView], spacing: CGFloat = 6) -> NSStackView {
         let inner = NSStackView(views: views)
         inner.orientation = .vertical
         inner.alignment = .leading
-        inner.spacing = 6
+        inner.spacing = spacing
         inner.translatesAutoresizingMaskIntoConstraints = false
         inner.widthAnchor.constraint(equalToConstant: contentWidth).isActive = true
 
@@ -270,28 +275,35 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
     }
 
     @objc private func chooseGlyph() {
-        Preferences.shared.statusUsesText = false
-        syncStatusRadios()
-        onStatusItemPreferenceChanged?()
+        setMenuBarDisplay(.glyph)
     }
 
     @objc private func chooseText() {
-        Preferences.shared.statusUsesText = true
+        setMenuBarDisplay(.text)
+    }
+
+    @objc private func chooseHidden() {
+        setMenuBarDisplay(.hidden)
+    }
+
+    private func setMenuBarDisplay(_ display: MenuBarDisplay) {
+        Preferences.shared.menuBarDisplay = display
         syncStatusRadios()
         onStatusItemPreferenceChanged?()
     }
 
     private func syncStatusRadios() {
-        let text = Preferences.shared.statusUsesText
-        glyphRadio?.state = text ? .off : .on
-        textRadio?.state = text ? .on : .off
+        let display = Preferences.shared.menuBarDisplay
+        glyphRadio?.state = display == .glyph ? .on : .off
+        textRadio?.state = display == .text ? .on : .off
+        hiddenRadio?.state = display == .hidden ? .on : .off
     }
 
     @objc private func languagePicked(_ sender: NSPopUpButton) {
         let pref: LanguagePreference
         switch sender.indexOfSelectedItem {
         case 1: pref = .en
-        case 2: pref = .ptBR
+        case 2: pref = .zhHans
         default: pref = .system
         }
         Language.apply(pref)

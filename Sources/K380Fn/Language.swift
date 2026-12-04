@@ -2,7 +2,7 @@ import Foundation
 
 enum LanguageCode: String, CaseIterable {
     case en = "en"
-    case ptBR = "pt-BR"
+    case zhHans = "zh-Hans"
 
     var lprojName: String { rawValue }
 }
@@ -10,7 +10,7 @@ enum LanguageCode: String, CaseIterable {
 enum LanguagePreference: String, CaseIterable {
     case system
     case en
-    case ptBR = "pt-BR"
+    case zhHans = "zh-Hans"
 }
 
 enum Language {
@@ -20,16 +20,17 @@ enum Language {
         switch override {
         case .en:
             return .en
-        case .ptBR:
-            return .ptBR
+        case .zhHans:
+            return .zhHans
         case .system:
             for tag in preferredLanguages {
                 let folded = tag.replacingOccurrences(of: "_", with: "-").lowercased()
                 if folded == "en" || folded.hasPrefix("en-") {
                     return .en
                 }
-                if folded == "pt" || folded.hasPrefix("pt-") {
-                    return .ptBR
+                if folded == "zh" || folded == "zh-hans" || folded.hasPrefix("zh-hans-")
+                    || folded == "zh-cn" || folded == "zh-sg" {
+                    return .zhHans
                 }
             }
             return .en

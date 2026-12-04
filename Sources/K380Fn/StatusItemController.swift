@@ -30,12 +30,19 @@ final class StatusItemController: NSObject {
     }
 
     private func refresh() {
+        let display = Preferences.shared.menuBarDisplay
+        let isVisible = display != .hidden
+        if item.isVisible != isVisible {
+            item.isVisible = isVisible
+        }
+        guard isVisible else { return }
+
         let kind = StatusPresentation.kind(
             status: applyStatus,
             fKeysPrimary: Preferences.shared.fKeysPrimary
         )
         if let button = item.button {
-            button.image = StatusBarIcon.image(kind: kind, usesText: Preferences.shared.statusUsesText)
+            button.image = StatusBarIcon.image(kind: kind, usesText: display == .text)
             button.imagePosition = .imageOnly
             button.toolTip = tooltip(kind: kind)
         }

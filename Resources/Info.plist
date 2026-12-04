@@ -33,7 +33,7 @@
 	<key>CFBundleLocalizations</key>
 	<array>
 		<string>en</string>
-		<string>pt-BR</string>
+		<string>zh-Hans</string>
 	</array>
 	<key>NSInputMonitoringUsageDescription</key>
 	<string>K380 Fn writes a HID report to your Logitech K380 so F1–F12 stay primary. macOS lists this as Input Monitoring.</string>

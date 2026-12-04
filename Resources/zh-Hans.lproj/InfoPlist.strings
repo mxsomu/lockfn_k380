@@ -1,0 +1,2 @@
+"NSInputMonitoringUsageDescription" = "K380 Fn 需要输入监控权限，才能向罗技 K380 发送 HID 报告，让 F1–F12 保持优先。";
+"NSUserNotificationsUsageDescription" = "K380 Fn 仅在无法将 Fn 模式应用到键盘时发送通知。";

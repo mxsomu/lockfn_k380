@@ -1,10 +1,17 @@
 import Foundation
 
+enum MenuBarDisplay: String {
+    case glyph
+    case text
+    case hidden
+}
+
 final class Preferences {
     static let shared = Preferences()
 
     private enum Key {
         static let fKeysPrimary = "fKeysPrimary"
+        static let menuBarDisplay = "menuBarDisplay"
         static let statusUsesText = "statusUsesText"
         static let didCompleteFirstRun = "didCompleteFirstRun"
         static let languageOverride = "languageOverride"
@@ -21,9 +28,15 @@ final class Preferences {
         set { UserDefaults.standard.set(newValue, forKey: Key.fKeysPrimary) }
     }
 
-    var statusUsesText: Bool {
-        get { UserDefaults.standard.bool(forKey: Key.statusUsesText) }
-        set { UserDefaults.standard.set(newValue, forKey: Key.statusUsesText) }
+    var menuBarDisplay: MenuBarDisplay {
+        get {
+            if let raw = UserDefaults.standard.string(forKey: Key.menuBarDisplay),
+               let display = MenuBarDisplay(rawValue: raw) {
+                return display
+            }
+            return UserDefaults.standard.bool(forKey: Key.statusUsesText) ? .text : .glyph
+        }
+        set { UserDefaults.standard.set(newValue.rawValue, forKey: Key.menuBarDisplay) }
     }
 
     var didCompleteFirstRun: Bool {
