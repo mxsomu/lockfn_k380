@@ -74,7 +74,7 @@ jobs:
             false) exit 0 ;;
             true) ;;
             *) gh release create "$tag" --draft --target "$GITHUB_SHA" \
-                 --title "K380 Fn – Build ${GITHUB_RUN_NUMBER}" --generate-notes ;;
+                 --title "lockfn_k380" --generate-notes ;;
           esac
 
           gh release upload "$tag" --clobber "${assets[@]}"
